@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+langgraph
+langchain
+requests
+redis
+python-dotenv
+pydantic
+langchain-community
