@@ -35,3 +35,20 @@ def search_flights(req: dict):
         "structured": result["final"],
         "message": result["final_text"]
     }
+
+#API for phase 2 chat
+@app.post("/chat")
+def chat(req: dict):
+    result = graph.invoke({
+        "query": req["message"]
+    })
+
+    # return {
+    #     "message": result["final_text"],
+    #     "data": result["final"]
+    # }
+
+    return {
+        "message": result.get("final_text"),
+        "data": result.get("final")  # ✅ safe access
+    }
