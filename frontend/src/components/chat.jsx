@@ -49,7 +49,6 @@ function Chat() {
               key={i}
               style={{
                 display: "flex",
-                backgroundColor:'#f9f9f9',
                 justifyContent:
                   msg.role === "user" ? "flex-end" : "flex-start",
                 marginBottom: 10
@@ -58,10 +57,9 @@ function Chat() {
               <div
                 style={{
                   ...styles.bubble,
-                  backgroundColor:'#f9f9f9',
-                  backgroundColor:
-                    msg.role === "user" ? "#007bff" : "#e5e5ea",
-                  color: msg.role === "user" ? "#fff" : "#000"
+                  ...(msg.role === "user"
+                    ? styles.userBubble
+                    : styles.botBubble)
                 }}
               >
                 {msg.text}
@@ -98,60 +96,97 @@ function Chat() {
 
 const styles = {
   outerContainer: {
-    backgroundColor: '#cfcfcf'
+    height: "100vh",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "stretch", // IMPORTANT (was center)
+    background: "linear-gradient(135deg, #667eea, #764ba2)"
   },
+
   container: {
-    width: "75%",
-    margin: "0 auto",
-    backgroundColor:'#f9f9f9',
+    width: "90%",
+    maxWidth: "1200px", // prevents it from becoming too stretched
+    height: "100vh",
+    background: "#fff",
+    borderRadius: "20px",
     display: "flex",
     flexDirection: "column",
-    height: "100vh",
-    fontFamily: "Arial"
+    boxShadow: "0 10px 30px rgba(0,0,0,0.2)",
+    overflow: "hidden",
+    fontFamily: "Segoe UI, sans-serif"
   },
+
   header: {
+    padding: "15px",
     textAlign: "center",
-    marginBottom: 10
+    fontWeight: "600",
+    fontSize: "18px",
+    color: "#fff",
+    background: "linear-gradient(135deg, #007bff, #00c6ff)"
   },
+
   chatBox: {
     flex: 1,
     overflowY: "auto",
-    padding: 15,
-    border: "1px solid #ccc",
-    borderRadius: 10,
-    backgroundColor: "#f9f9f9"
+    padding: "15px",
+    backgroundColor: "#f4f6fb"
   },
+
   bubble: {
     padding: "10px 14px",
-    borderRadius: 15,
-    maxWidth: "60%" // keeps messages readable
+    borderRadius: "18px",
+    maxWidth: "70%",
+    fontSize: "14px",
+    lineHeight: "1.4",
+    boxShadow: "0 2px 6px rgba(0,0,0,0.1)"
   },
+
+  userBubble: {
+    background: "linear-gradient(135deg, #007bff, #00c6ff)",
+    color: "#fff",
+    borderBottomRightRadius: "5px"
+  },
+
+  botBubble: {
+    background: "#fff",
+    color: "#333",
+    borderBottomLeftRadius: "5px"
+  },
+
   typing: {
     padding: "10px 14px",
-    borderRadius: 15,
-    backgroundColor: "#e5e5ea",
+    borderRadius: "18px",
+    backgroundColor: "#e0e0e0",
     fontStyle: "italic",
-    maxWidth: "60%"
+    fontSize: "13px"
   },
+
   inputContainer: {
     display: "flex",
-    marginTop: 10
+    padding: "10px",
+    borderTop: "1px solid #eee",
+    background: "#fff"
   },
+
   input: {
     flex: 1,
-    padding: 12,
-    borderRadius: 25,
-    border: "1px solid #ccc",
-    outline: "none"
+    padding: "12px 15px",
+    borderRadius: "25px",
+    border: "1px solid #ddd",
+    outline: "none",
+    fontSize: "14px"
   },
+
   button: {
-    marginLeft: 10,
-    padding: "12px 18px",
-    borderRadius: 25,
+    marginLeft: "10px",
+    padding: "10px 16px",
+    borderRadius: "25px",
     border: "none",
-    backgroundColor: "#007bff",
+    background: "linear-gradient(135deg, #007bff, #00c6ff)",
     color: "#fff",
-    cursor: "pointer"
+    cursor: "pointer",
+    fontWeight: "500",
+    transition: "0.2s"
   }
 };
 
